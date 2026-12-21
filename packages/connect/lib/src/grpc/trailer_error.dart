@@ -53,7 +53,7 @@ extension TrailerError on Headers {
       if (code > 0 && code < 17) {
         return ConnectException(
           Code.values[code - 1],
-          Uri.decodeComponent(this[headerGrpcMessage] ?? ""),
+          percentDecodeGrpcMessage(this[headerGrpcMessage] ?? ""),
           metadata: this,
         );
       }
@@ -64,5 +64,16 @@ extension TrailerError on Headers {
       );
     }
     return null;
+  }
+}
+
+/// Percent-decodes [value] or returns the same value if it's not valid.
+String percentDecodeGrpcMessage(String value) {
+  try {
+    return Uri.decodeComponent(value);
+  } on ArgumentError {
+    return value;
+  } on FormatException {
+    return value;
   }
 }
