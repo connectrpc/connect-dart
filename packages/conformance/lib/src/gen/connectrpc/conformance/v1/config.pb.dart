@@ -133,6 +133,7 @@ class Features extends $pb.GeneratedMessage {
     $core.bool? supportsHalfDuplexBidiOverHttp1,
     $core.bool? supportsConnectGet,
     $core.bool? supportsMessageReceiveLimit,
+    $core.bool? supportsWebsocket,
   }) {
     final result = create();
     if (versions != null) result.versions.addAll(versions);
@@ -151,6 +152,7 @@ class Features extends $pb.GeneratedMessage {
       result.supportsConnectGet = supportsConnectGet;
     if (supportsMessageReceiveLimit != null)
       result.supportsMessageReceiveLimit = supportsMessageReceiveLimit;
+    if (supportsWebsocket != null) result.supportsWebsocket = supportsWebsocket;
     return result;
   }
 
@@ -197,6 +199,7 @@ class Features extends $pb.GeneratedMessage {
     ..aOB(10, _omitFieldNames ? '' : 'supportsHalfDuplexBidiOverHttp1')
     ..aOB(11, _omitFieldNames ? '' : 'supportsConnectGet')
     ..aOB(12, _omitFieldNames ? '' : 'supportsMessageReceiveLimit')
+    ..aOB(13, _omitFieldNames ? '' : 'supportsWebsocket')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -322,6 +325,18 @@ class Features extends $pb.GeneratedMessage {
   $core.bool hasSupportsMessageReceiveLimit() => $_has(11);
   @$pb.TagNumber(12)
   void clearSupportsMessageReceiveLimit() => $_clearField(12);
+
+  /// Whether WebSocket streaming is supported for the Connect protocol.
+  /// If absent, false is assumed. This should not be set unless the
+  /// Connect protocol and HTTP/1.1 are supported.
+  @$pb.TagNumber(13)
+  $core.bool get supportsWebsocket => $_getBF(12);
+  @$pb.TagNumber(13)
+  set supportsWebsocket($core.bool value) => $_setBool(12, value);
+  @$pb.TagNumber(13)
+  $core.bool hasSupportsWebsocket() => $_has(12);
+  @$pb.TagNumber(13)
+  void clearSupportsWebsocket() => $_clearField(13);
 }
 
 /// ConfigCase represents a single resolved configuration case. When tests are
@@ -338,6 +353,7 @@ class ConfigCase extends $pb.GeneratedMessage {
     $core.bool? useTls,
     $core.bool? useTlsClientCerts,
     $core.bool? useMessageReceiveLimit,
+    $core.bool? useWebsocket,
   }) {
     final result = create();
     if (version != null) result.version = version;
@@ -349,6 +365,7 @@ class ConfigCase extends $pb.GeneratedMessage {
     if (useTlsClientCerts != null) result.useTlsClientCerts = useTlsClientCerts;
     if (useMessageReceiveLimit != null)
       result.useMessageReceiveLimit = useMessageReceiveLimit;
+    if (useWebsocket != null) result.useWebsocket = useWebsocket;
     return result;
   }
 
@@ -378,6 +395,7 @@ class ConfigCase extends $pb.GeneratedMessage {
     ..aOB(6, _omitFieldNames ? '' : 'useTls')
     ..aOB(7, _omitFieldNames ? '' : 'useTlsClientCerts')
     ..aOB(8, _omitFieldNames ? '' : 'useMessageReceiveLimit')
+    ..aOB(9, _omitFieldNames ? '' : 'useWebsocket')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -481,6 +499,17 @@ class ConfigCase extends $pb.GeneratedMessage {
   $core.bool hasUseMessageReceiveLimit() => $_has(7);
   @$pb.TagNumber(8)
   void clearUseMessageReceiveLimit() => $_clearField(8);
+
+  /// If absent, indicates cases that do not use WebSocket but also
+  /// cases that use WebSocket if features indicate it is supported.
+  @$pb.TagNumber(9)
+  $core.bool get useWebsocket => $_getBF(8);
+  @$pb.TagNumber(9)
+  set useWebsocket($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasUseWebsocket() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearUseWebsocket() => $_clearField(9);
 }
 
 /// TLSCreds represents credentials for TLS. It includes both a
