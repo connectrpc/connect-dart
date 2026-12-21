@@ -200,6 +200,8 @@ class ClientCompatRequest extends $pb.GeneratedMessage {
     $core.int? requestDelayMs,
     ClientCompatRequest_Cancel? cancel,
     $1.RawHTTPRequest? rawRequest,
+    $1.RawWebSocketRequest? rawWebsocketRequest,
+    $core.bool? useWebsocket,
   }) {
     final result = create();
     if (testName != null) result.testName = testName;
@@ -223,6 +225,9 @@ class ClientCompatRequest extends $pb.GeneratedMessage {
     if (requestDelayMs != null) result.requestDelayMs = requestDelayMs;
     if (cancel != null) result.cancel = cancel;
     if (rawRequest != null) result.rawRequest = rawRequest;
+    if (rawWebsocketRequest != null)
+      result.rawWebsocketRequest = rawWebsocketRequest;
+    if (useWebsocket != null) result.useWebsocket = useWebsocket;
     return result;
   }
 
@@ -273,6 +278,10 @@ class ClientCompatRequest extends $pb.GeneratedMessage {
         subBuilder: ClientCompatRequest_Cancel.create)
     ..aOM<$1.RawHTTPRequest>(20, _omitFieldNames ? '' : 'rawRequest',
         subBuilder: $1.RawHTTPRequest.create)
+    ..aOM<$1.RawWebSocketRequest>(
+        21, _omitFieldNames ? '' : 'rawWebsocketRequest',
+        subBuilder: $1.RawWebSocketRequest.create)
+    ..aOB(22, _omitFieldNames ? '' : 'useWebsocket')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -528,6 +537,41 @@ class ClientCompatRequest extends $pb.GeneratedMessage {
   void clearRawRequest() => $_clearField(20);
   @$pb.TagNumber(20)
   $1.RawHTTPRequest ensureRawRequest() => $_ensure(19);
+
+  /// The following field is only used by the reference client. If
+  /// you are implementing a client under test, you may ignore it
+  /// or respond with an error if the client receives a request where
+  /// it is set.
+  ///
+  /// It is the counterpart of raw_request when use_websocket is set. When
+  /// present, it defines the handshake and the WebSocket messages that will be
+  /// sent instead of the ones the client would otherwise produce. The above
+  /// group of fields must still be provided and valid so that the reference
+  /// client knows how it should try to interpret the server's response.
+  @$pb.TagNumber(21)
+  $1.RawWebSocketRequest get rawWebsocketRequest => $_getN(20);
+  @$pb.TagNumber(21)
+  set rawWebsocketRequest($1.RawWebSocketRequest value) =>
+      $_setField(21, value);
+  @$pb.TagNumber(21)
+  $core.bool hasRawWebsocketRequest() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearRawWebsocketRequest() => $_clearField(21);
+  @$pb.TagNumber(21)
+  $1.RawWebSocketRequest ensureRawWebsocketRequest() => $_ensure(20);
+
+  /// If protocol indicates Connect and stream type indicates client
+  /// stream or bidi stream, this instructs the client to use WebSocket
+  /// streaming when making the request. Request headers are then sent in
+  /// the client's M message, not in the HTTP headers of the handshake.
+  @$pb.TagNumber(22)
+  $core.bool get useWebsocket => $_getBF(21);
+  @$pb.TagNumber(22)
+  set useWebsocket($core.bool value) => $_setBool(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasUseWebsocket() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearUseWebsocket() => $_clearField(22);
 }
 
 enum ClientCompatResponse_Result { response, error, notSet }
@@ -645,6 +689,7 @@ class ClientResponseResult extends $pb.GeneratedMessage {
     $core.int? numUnsentRequests,
     $core.int? httpStatusCode,
     $core.Iterable<$core.String>? feedback,
+    $core.int? websocketCloseCode,
   }) {
     final result = create();
     if (responseHeaders != null) result.responseHeaders.addAll(responseHeaders);
@@ -655,6 +700,8 @@ class ClientResponseResult extends $pb.GeneratedMessage {
     if (numUnsentRequests != null) result.numUnsentRequests = numUnsentRequests;
     if (httpStatusCode != null) result.httpStatusCode = httpStatusCode;
     if (feedback != null) result.feedback.addAll(feedback);
+    if (websocketCloseCode != null)
+      result.websocketCloseCode = websocketCloseCode;
     return result;
   }
 
@@ -683,6 +730,7 @@ class ClientResponseResult extends $pb.GeneratedMessage {
     ..aI(5, _omitFieldNames ? '' : 'numUnsentRequests')
     ..aI(6, _omitFieldNames ? '' : 'httpStatusCode')
     ..pPS(7, _omitFieldNames ? '' : 'feedback')
+    ..aI(8, _omitFieldNames ? '' : 'websocketCloseCode')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -765,6 +813,21 @@ class ClientResponseResult extends $pb.GeneratedMessage {
   /// and leave it unset.
   @$pb.TagNumber(7)
   $pb.PbList<$core.String> get feedback => $_getList(6);
+
+  /// The following field is only set by the reference client, and only for
+  /// requests that set use_websocket. It is the status code in the
+  /// server's WebSocket Close frame. A connection that ended without a Close
+  /// frame is reported as 1006, as RFC 6455 section 7.1.5 prescribes.
+  /// If you are implementing a client-under-test, you should ignore this field
+  /// and leave it unset.
+  @$pb.TagNumber(8)
+  $core.int get websocketCloseCode => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set websocketCloseCode($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasWebsocketCloseCode() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearWebsocketCloseCode() => $_clearField(8);
 }
 
 /// The client is not able to fulfill the ClientCompatRequest. This may be due

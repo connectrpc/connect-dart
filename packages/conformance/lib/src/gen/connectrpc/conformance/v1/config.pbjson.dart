@@ -303,6 +303,15 @@ const Features$json = {
       '10': 'supportsMessageReceiveLimit',
       '17': true
     },
+    {
+      '1': 'supports_websocket',
+      '3': 13,
+      '4': 1,
+      '5': 8,
+      '9': 7,
+      '10': 'supportsWebsocket',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_supports_h2c'},
@@ -312,6 +321,7 @@ const Features$json = {
     {'1': '_supports_half_duplex_bidi_over_http1'},
     {'1': '_supports_connect_get'},
     {'1': '_supports_message_receive_limit'},
+    {'1': '_supports_websocket'},
   ],
 };
 
@@ -330,11 +340,12 @@ final $typed_data.Uint8List featuresDescriptor = $convert.base64Decode(
     'b3J0c19oYWxmX2R1cGxleF9iaWRpX292ZXJfaHR0cDEYCiABKAhIBFIfc3VwcG9ydHNIYWxmRH'
     'VwbGV4QmlkaU92ZXJIdHRwMYgBARI1ChRzdXBwb3J0c19jb25uZWN0X2dldBgLIAEoCEgFUhJz'
     'dXBwb3J0c0Nvbm5lY3RHZXSIAQESSAoec3VwcG9ydHNfbWVzc2FnZV9yZWNlaXZlX2xpbWl0GA'
-    'wgASgISAZSG3N1cHBvcnRzTWVzc2FnZVJlY2VpdmVMaW1pdIgBAUIPCg1fc3VwcG9ydHNfaDJj'
-    'Qg8KDV9zdXBwb3J0c190bHNCHAoaX3N1cHBvcnRzX3Rsc19jbGllbnRfY2VydHNCFAoSX3N1cH'
-    'BvcnRzX3RyYWlsZXJzQicKJV9zdXBwb3J0c19oYWxmX2R1cGxleF9iaWRpX292ZXJfaHR0cDFC'
-    'FwoVX3N1cHBvcnRzX2Nvbm5lY3RfZ2V0QiEKH19zdXBwb3J0c19tZXNzYWdlX3JlY2VpdmVfbG'
-    'ltaXQ=');
+    'wgASgISAZSG3N1cHBvcnRzTWVzc2FnZVJlY2VpdmVMaW1pdIgBARIyChJzdXBwb3J0c193ZWJz'
+    'b2NrZXQYDSABKAhIB1IRc3VwcG9ydHNXZWJzb2NrZXSIAQFCDwoNX3N1cHBvcnRzX2gyY0IPCg'
+    '1fc3VwcG9ydHNfdGxzQhwKGl9zdXBwb3J0c190bHNfY2xpZW50X2NlcnRzQhQKEl9zdXBwb3J0'
+    'c190cmFpbGVyc0InCiVfc3VwcG9ydHNfaGFsZl9kdXBsZXhfYmlkaV9vdmVyX2h0dHAxQhcKFV'
+    '9zdXBwb3J0c19jb25uZWN0X2dldEIhCh9fc3VwcG9ydHNfbWVzc2FnZV9yZWNlaXZlX2xpbWl0'
+    'QhUKE19zdXBwb3J0c193ZWJzb2NrZXQ=');
 
 @$core.Deprecated('Use configCaseDescriptor instead')
 const ConfigCase$json = {
@@ -407,11 +418,21 @@ const ConfigCase$json = {
       '10': 'useMessageReceiveLimit',
       '17': true
     },
+    {
+      '1': 'use_websocket',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '9': 3,
+      '10': 'useWebsocket',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_use_tls'},
     {'1': '_use_tls_client_certs'},
     {'1': '_use_message_receive_limit'},
+    {'1': '_use_websocket'},
   ],
 };
 
@@ -425,9 +446,10 @@ final $typed_data.Uint8List configCaseDescriptor = $convert.base64Decode(
     'N0cmVhbV90eXBlGAUgASgOMiUuY29ubmVjdHJwYy5jb25mb3JtYW5jZS52MS5TdHJlYW1UeXBl'
     'UgpzdHJlYW1UeXBlEhwKB3VzZV90bHMYBiABKAhIAFIGdXNlVGxziAEBEjQKFHVzZV90bHNfY2'
     'xpZW50X2NlcnRzGAcgASgISAFSEXVzZVRsc0NsaWVudENlcnRziAEBEj4KGXVzZV9tZXNzYWdl'
-    'X3JlY2VpdmVfbGltaXQYCCABKAhIAlIWdXNlTWVzc2FnZVJlY2VpdmVMaW1pdIgBAUIKCghfdX'
-    'NlX3Rsc0IXChVfdXNlX3Rsc19jbGllbnRfY2VydHNCHAoaX3VzZV9tZXNzYWdlX3JlY2VpdmVf'
-    'bGltaXQ=');
+    'X3JlY2VpdmVfbGltaXQYCCABKAhIAlIWdXNlTWVzc2FnZVJlY2VpdmVMaW1pdIgBARIoCg11c2'
+    'Vfd2Vic29ja2V0GAkgASgISANSDHVzZVdlYnNvY2tldIgBAUIKCghfdXNlX3Rsc0IXChVfdXNl'
+    'X3Rsc19jbGllbnRfY2VydHNCHAoaX3VzZV9tZXNzYWdlX3JlY2VpdmVfbGltaXRCEAoOX3VzZV'
+    '93ZWJzb2NrZXQ=');
 
 @$core.Deprecated('Use tLSCredsDescriptor instead')
 const TLSCreds$json = {

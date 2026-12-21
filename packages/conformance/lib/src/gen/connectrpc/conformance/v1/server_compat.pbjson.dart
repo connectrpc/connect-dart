@@ -66,6 +66,14 @@ const ServerCompatRequest$json = {
       '6': '.connectrpc.conformance.v1.TLSCreds',
       '10': 'serverCreds'
     },
+    {'1': 'use_websocket', '3': 9, '4': 1, '5': 8, '10': 'useWebsocket'},
+    {
+      '1': 'websocket_allowed_headers',
+      '3': 8,
+      '4': 3,
+      '5': 9,
+      '10': 'websocketAllowedHeaders'
+    },
   ],
 };
 
@@ -77,7 +85,9 @@ final $typed_data.Uint8List serverCompatRequestDescriptor = $convert.base64Decod
     'NlX3RscxgEIAEoCFIGdXNlVGxzEiYKD2NsaWVudF90bHNfY2VydBgFIAEoDFINY2xpZW50VGxz'
     'Q2VydBIyChVtZXNzYWdlX3JlY2VpdmVfbGltaXQYBiABKA1SE21lc3NhZ2VSZWNlaXZlTGltaX'
     'QSRgoMc2VydmVyX2NyZWRzGAcgASgLMiMuY29ubmVjdHJwYy5jb25mb3JtYW5jZS52MS5UTFND'
-    'cmVkc1ILc2VydmVyQ3JlZHM=');
+    'cmVkc1ILc2VydmVyQ3JlZHMSIwoNdXNlX3dlYnNvY2tldBgJIAEoCFIMdXNlV2Vic29ja2V0Ej'
+    'oKGXdlYnNvY2tldF9hbGxvd2VkX2hlYWRlcnMYCCADKAlSF3dlYnNvY2tldEFsbG93ZWRIZWFk'
+    'ZXJz');
 
 @$core.Deprecated('Use serverCompatResponseDescriptor instead')
 const ServerCompatResponse$json = {

@@ -54,6 +54,8 @@ class ServerCompatRequest extends $pb.GeneratedMessage {
     $core.List<$core.int>? clientTlsCert,
     $core.int? messageReceiveLimit,
     $0.TLSCreds? serverCreds,
+    $core.Iterable<$core.String>? websocketAllowedHeaders,
+    $core.bool? useWebsocket,
   }) {
     final result = create();
     if (protocol != null) result.protocol = protocol;
@@ -63,6 +65,9 @@ class ServerCompatRequest extends $pb.GeneratedMessage {
     if (messageReceiveLimit != null)
       result.messageReceiveLimit = messageReceiveLimit;
     if (serverCreds != null) result.serverCreds = serverCreds;
+    if (websocketAllowedHeaders != null)
+      result.websocketAllowedHeaders.addAll(websocketAllowedHeaders);
+    if (useWebsocket != null) result.useWebsocket = useWebsocket;
     return result;
   }
 
@@ -91,6 +96,8 @@ class ServerCompatRequest extends $pb.GeneratedMessage {
         fieldType: $pb.PbFieldType.OU3)
     ..aOM<$0.TLSCreds>(7, _omitFieldNames ? '' : 'serverCreds',
         subBuilder: $0.TLSCreds.create)
+    ..pPS(8, _omitFieldNames ? '' : 'websocketAllowedHeaders')
+    ..aOB(9, _omitFieldNames ? '' : 'useWebsocket')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -207,6 +214,30 @@ class ServerCompatRequest extends $pb.GeneratedMessage {
   void clearServerCreds() => $_clearField(7);
   @$pb.TagNumber(7)
   $0.TLSCreds ensureServerCreds() => $_ensure(5);
+
+  /// The server must configure its allow list for a client's
+  /// Leading-Metadata message with exactly these lower-case header names.
+  /// The list may be empty.
+  ///
+  /// This will always be empty if use_websocket is false.
+  @$pb.TagNumber(8)
+  $pb.PbList<$core.String> get websocketAllowedHeaders => $_getList(6);
+
+  /// If true, the server must accept WebSocket streaming for the Connect
+  /// protocol, with the allow list in websocket_allowed_headers. The server
+  /// also receives Connect requests that do not use WebSocket streaming.
+  ///
+  /// This will always be false unless the config enables WebSocket
+  /// streaming, protocol is PROTOCOL_CONNECT, and http_version is
+  /// HTTP_VERSION_1.
+  @$pb.TagNumber(9)
+  $core.bool get useWebsocket => $_getBF(7);
+  @$pb.TagNumber(9)
+  set useWebsocket($core.bool value) => $_setBool(7, value);
+  @$pb.TagNumber(9)
+  $core.bool hasUseWebsocket() => $_has(7);
+  @$pb.TagNumber(9)
+  void clearUseWebsocket() => $_clearField(9);
 }
 
 /// The outcome of one ServerCompatRequest.

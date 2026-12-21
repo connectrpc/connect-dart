@@ -32,6 +32,22 @@ import 'dart:typed_data' as $typed_data;
 import 'package:protobuf/well_known_types/google/protobuf/any.pbjson.dart'
     as $0;
 
+@$core.Deprecated('Use webSocketMessageTypeDescriptor instead')
+const WebSocketMessageType$json = {
+  '1': 'WebSocketMessageType',
+  '2': [
+    {'1': 'WEB_SOCKET_MESSAGE_TYPE_UNSPECIFIED', '2': 0},
+    {'1': 'WEB_SOCKET_MESSAGE_TYPE_TEXT', '2': 1},
+    {'1': 'WEB_SOCKET_MESSAGE_TYPE_BINARY', '2': 2},
+  ],
+};
+
+/// Descriptor for `WebSocketMessageType`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List webSocketMessageTypeDescriptor = $convert.base64Decode(
+    'ChRXZWJTb2NrZXRNZXNzYWdlVHlwZRInCiNXRUJfU09DS0VUX01FU1NBR0VfVFlQRV9VTlNQRU'
+    'NJRklFRBAAEiAKHFdFQl9TT0NLRVRfTUVTU0FHRV9UWVBFX1RFWFQQARIiCh5XRUJfU09DS0VU'
+    'X01FU1NBR0VfVFlQRV9CSU5BUlkQAg==');
+
 @$core.Deprecated('Use unaryResponseDefinitionDescriptor instead')
 const UnaryResponseDefinition$json = {
   '1': 'UnaryResponseDefinition',
@@ -84,6 +100,14 @@ const UnaryResponseDefinition$json = {
       '6': '.connectrpc.conformance.v1.RawHTTPResponse',
       '10': 'rawResponse'
     },
+    {
+      '1': 'raw_websocket_response',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.RawWebSocketResponse',
+      '10': 'rawWebsocketResponse'
+    },
   ],
   '8': [
     {'1': 'response'},
@@ -99,7 +123,9 @@ final $typed_data.Uint8List unaryResponseDefinitionDescriptor = $convert.base64D
     'BCADKAsyIS5jb25uZWN0cnBjLmNvbmZvcm1hbmNlLnYxLkhlYWRlclIQcmVzcG9uc2VUcmFpbG'
     'VycxIqChFyZXNwb25zZV9kZWxheV9tcxgGIAEoDVIPcmVzcG9uc2VEZWxheU1zEk0KDHJhd19y'
     'ZXNwb25zZRgFIAEoCzIqLmNvbm5lY3RycGMuY29uZm9ybWFuY2UudjEuUmF3SFRUUFJlc3Bvbn'
-    'NlUgtyYXdSZXNwb25zZUIKCghyZXNwb25zZQ==');
+    'NlUgtyYXdSZXNwb25zZRJlChZyYXdfd2Vic29ja2V0X3Jlc3BvbnNlGAcgASgLMi8uY29ubmVj'
+    'dHJwYy5jb25mb3JtYW5jZS52MS5SYXdXZWJTb2NrZXRSZXNwb25zZVIUcmF3V2Vic29ja2V0Um'
+    'VzcG9uc2VCCgoIcmVzcG9uc2U=');
 
 @$core.Deprecated('Use streamResponseDefinitionDescriptor instead')
 const StreamResponseDefinition$json = {
@@ -145,6 +171,14 @@ const StreamResponseDefinition$json = {
       '6': '.connectrpc.conformance.v1.RawHTTPResponse',
       '10': 'rawResponse'
     },
+    {
+      '1': 'raw_websocket_response',
+      '3': 7,
+      '4': 1,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.RawWebSocketResponse',
+      '10': 'rawWebsocketResponse'
+    },
   ],
 };
 
@@ -157,7 +191,9 @@ final $typed_data.Uint8List streamResponseDefinitionDescriptor = $convert.base64
     'bmNlLnYxLkVycm9yUgVlcnJvchJOChFyZXNwb25zZV90cmFpbGVycxgFIAMoCzIhLmNvbm5lY3'
     'RycGMuY29uZm9ybWFuY2UudjEuSGVhZGVyUhByZXNwb25zZVRyYWlsZXJzEk0KDHJhd19yZXNw'
     'b25zZRgGIAEoCzIqLmNvbm5lY3RycGMuY29uZm9ybWFuY2UudjEuUmF3SFRUUFJlc3BvbnNlUg'
-    'tyYXdSZXNwb25zZQ==');
+    'tyYXdSZXNwb25zZRJlChZyYXdfd2Vic29ja2V0X3Jlc3BvbnNlGAcgASgLMi8uY29ubmVjdHJw'
+    'Yy5jb25mb3JtYW5jZS52MS5SYXdXZWJTb2NrZXRSZXNwb25zZVIUcmF3V2Vic29ja2V0UmVzcG'
+    '9uc2U=');
 
 @$core.Deprecated('Use unaryRequestDescriptor instead')
 const UnaryRequest$json = {
@@ -763,6 +799,118 @@ final $typed_data.Uint8List rawHTTPResponseDescriptor = $convert.base64Decode(
     'MS5TdHJlYW1Db250ZW50c0gAUgZzdHJlYW0SPQoIdHJhaWxlcnMYBSADKAsyIS5jb25uZWN0cn'
     'BjLmNvbmZvcm1hbmNlLnYxLkhlYWRlclIIdHJhaWxlcnNCBgoEYm9keQ==');
 
+@$core.Deprecated('Use rawWebSocketRequestDescriptor instead')
+const RawWebSocketRequest$json = {
+  '1': 'RawWebSocketRequest',
+  '2': [
+    {'1': 'path', '3': 1, '4': 1, '5': 9, '10': 'path'},
+    {
+      '1': 'query_params',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.Header',
+      '10': 'queryParams'
+    },
+    {
+      '1': 'headers',
+      '3': 3,
+      '4': 3,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.Header',
+      '10': 'headers'
+    },
+    {'1': 'subprotocols', '3': 4, '4': 3, '5': 9, '10': 'subprotocols'},
+    {
+      '1': 'offer_context_takeover',
+      '3': 5,
+      '4': 1,
+      '5': 8,
+      '10': 'offerContextTakeover'
+    },
+    {
+      '1': 'messages',
+      '3': 6,
+      '4': 3,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.WebSocketMessage',
+      '10': 'messages'
+    },
+  ],
+};
+
+/// Descriptor for `RawWebSocketRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List rawWebSocketRequestDescriptor = $convert.base64Decode(
+    'ChNSYXdXZWJTb2NrZXRSZXF1ZXN0EhIKBHBhdGgYASABKAlSBHBhdGgSRAoMcXVlcnlfcGFyYW'
+    '1zGAIgAygLMiEuY29ubmVjdHJwYy5jb25mb3JtYW5jZS52MS5IZWFkZXJSC3F1ZXJ5UGFyYW1z'
+    'EjsKB2hlYWRlcnMYAyADKAsyIS5jb25uZWN0cnBjLmNvbmZvcm1hbmNlLnYxLkhlYWRlclIHaG'
+    'VhZGVycxIiCgxzdWJwcm90b2NvbHMYBCADKAlSDHN1YnByb3RvY29scxI0ChZvZmZlcl9jb250'
+    'ZXh0X3Rha2VvdmVyGAUgASgIUhRvZmZlckNvbnRleHRUYWtlb3ZlchJHCghtZXNzYWdlcxgGIA'
+    'MoCzIrLmNvbm5lY3RycGMuY29uZm9ybWFuY2UudjEuV2ViU29ja2V0TWVzc2FnZVIIbWVzc2Fn'
+    'ZXM=');
+
+@$core.Deprecated('Use rawWebSocketResponseDescriptor instead')
+const RawWebSocketResponse$json = {
+  '1': 'RawWebSocketResponse',
+  '2': [
+    {
+      '1': 'messages',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.WebSocketMessage',
+      '10': 'messages'
+    },
+    {'1': 'close_code', '3': 2, '4': 1, '5': 13, '10': 'closeCode'},
+    {'1': 'omit_close', '3': 3, '4': 1, '5': 8, '10': 'omitClose'},
+    {
+      '1': 'expected_client_close_codes',
+      '3': 4,
+      '4': 3,
+      '5': 13,
+      '10': 'expectedClientCloseCodes'
+    },
+  ],
+};
+
+/// Descriptor for `RawWebSocketResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List rawWebSocketResponseDescriptor = $convert.base64Decode(
+    'ChRSYXdXZWJTb2NrZXRSZXNwb25zZRJHCghtZXNzYWdlcxgBIAMoCzIrLmNvbm5lY3RycGMuY2'
+    '9uZm9ybWFuY2UudjEuV2ViU29ja2V0TWVzc2FnZVIIbWVzc2FnZXMSHQoKY2xvc2VfY29kZRgC'
+    'IAEoDVIJY2xvc2VDb2RlEh0KCm9taXRfY2xvc2UYAyABKAhSCW9taXRDbG9zZRI9ChtleHBlY3'
+    'RlZF9jbGllbnRfY2xvc2VfY29kZXMYBCADKA1SGGV4cGVjdGVkQ2xpZW50Q2xvc2VDb2Rlcw==');
+
+@$core.Deprecated('Use webSocketMessageDescriptor instead')
+const WebSocketMessage$json = {
+  '1': 'WebSocketMessage',
+  '2': [
+    {
+      '1': 'type',
+      '3': 1,
+      '4': 1,
+      '5': 14,
+      '6': '.connectrpc.conformance.v1.WebSocketMessageType',
+      '10': 'type'
+    },
+    {'1': 'marker', '3': 2, '4': 1, '5': 9, '10': 'marker'},
+    {
+      '1': 'contents',
+      '3': 3,
+      '4': 1,
+      '5': 11,
+      '6': '.connectrpc.conformance.v1.MessageContents',
+      '10': 'contents'
+    },
+  ],
+};
+
+/// Descriptor for `WebSocketMessage`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List webSocketMessageDescriptor = $convert.base64Decode(
+    'ChBXZWJTb2NrZXRNZXNzYWdlEkMKBHR5cGUYASABKA4yLy5jb25uZWN0cnBjLmNvbmZvcm1hbm'
+    'NlLnYxLldlYlNvY2tldE1lc3NhZ2VUeXBlUgR0eXBlEhYKBm1hcmtlchgCIAEoCVIGbWFya2Vy'
+    'EkYKCGNvbnRlbnRzGAMgASgLMiouY29ubmVjdHJwYy5jb25mb3JtYW5jZS52MS5NZXNzYWdlQ2'
+    '9udGVudHNSCGNvbnRlbnRz');
+
 const $core.Map<$core.String, $core.dynamic> ConformanceServiceBase$json = {
   '1': 'ConformanceService',
   '2': [
@@ -818,6 +966,8 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
   '.connectrpc.conformance.v1.StreamContents': StreamContents$json,
   '.connectrpc.conformance.v1.StreamContents.StreamItem':
       StreamContents_StreamItem$json,
+  '.connectrpc.conformance.v1.RawWebSocketResponse': RawWebSocketResponse$json,
+  '.connectrpc.conformance.v1.WebSocketMessage': WebSocketMessage$json,
   '.connectrpc.conformance.v1.UnaryResponse': UnaryResponse$json,
   '.connectrpc.conformance.v1.ConformancePayload': ConformancePayload$json,
   '.connectrpc.conformance.v1.ConformancePayload.RequestInfo':

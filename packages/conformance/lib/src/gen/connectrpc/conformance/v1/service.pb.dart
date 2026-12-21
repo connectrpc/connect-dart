@@ -32,8 +32,11 @@ import 'package:protobuf/protobuf.dart' as $pb;
 import 'package:protobuf/well_known_types/google/protobuf/any.pb.dart' as $0;
 
 import 'config.pbenum.dart' as $1;
+import 'service.pbenum.dart';
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
+
+export 'service.pbenum.dart';
 
 enum UnaryResponseDefinition_Response { responseData, error, notSet }
 
@@ -47,6 +50,7 @@ class UnaryResponseDefinition extends $pb.GeneratedMessage {
     $core.Iterable<Header>? responseTrailers,
     RawHTTPResponse? rawResponse,
     $core.int? responseDelayMs,
+    RawWebSocketResponse? rawWebsocketResponse,
   }) {
     final result = create();
     if (responseHeaders != null) result.responseHeaders.addAll(responseHeaders);
@@ -56,6 +60,8 @@ class UnaryResponseDefinition extends $pb.GeneratedMessage {
       result.responseTrailers.addAll(responseTrailers);
     if (rawResponse != null) result.rawResponse = rawResponse;
     if (responseDelayMs != null) result.responseDelayMs = responseDelayMs;
+    if (rawWebsocketResponse != null)
+      result.rawWebsocketResponse = rawWebsocketResponse;
     return result;
   }
 
@@ -91,6 +97,9 @@ class UnaryResponseDefinition extends $pb.GeneratedMessage {
         subBuilder: RawHTTPResponse.create)
     ..aI(6, _omitFieldNames ? '' : 'responseDelayMs',
         fieldType: $pb.PbFieldType.OU3)
+    ..aOM<RawWebSocketResponse>(
+        7, _omitFieldNames ? '' : 'rawWebsocketResponse',
+        subBuilder: RawWebSocketResponse.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -178,6 +187,22 @@ class UnaryResponseDefinition extends $pb.GeneratedMessage {
   $core.bool hasResponseDelayMs() => $_has(5);
   @$pb.TagNumber(6)
   void clearResponseDelayMs() => $_clearField(6);
+
+  /// This field is only used by the reference server. If you are implementing a
+  /// server under test, you can ignore this field or respond with an error if the
+  /// server receives a request where it is set.
+  ///
+  /// It is the WebSocket counterpart of raw_response.
+  @$pb.TagNumber(7)
+  RawWebSocketResponse get rawWebsocketResponse => $_getN(6);
+  @$pb.TagNumber(7)
+  set rawWebsocketResponse(RawWebSocketResponse value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRawWebsocketResponse() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRawWebsocketResponse() => $_clearField(7);
+  @$pb.TagNumber(7)
+  RawWebSocketResponse ensureRawWebsocketResponse() => $_ensure(6);
 }
 
 /// A definition of responses to be sent from a streaming endpoint.
@@ -190,6 +215,7 @@ class StreamResponseDefinition extends $pb.GeneratedMessage {
     Error? error,
     $core.Iterable<Header>? responseTrailers,
     RawHTTPResponse? rawResponse,
+    RawWebSocketResponse? rawWebsocketResponse,
   }) {
     final result = create();
     if (responseHeaders != null) result.responseHeaders.addAll(responseHeaders);
@@ -199,6 +225,8 @@ class StreamResponseDefinition extends $pb.GeneratedMessage {
     if (responseTrailers != null)
       result.responseTrailers.addAll(responseTrailers);
     if (rawResponse != null) result.rawResponse = rawResponse;
+    if (rawWebsocketResponse != null)
+      result.rawWebsocketResponse = rawWebsocketResponse;
     return result;
   }
 
@@ -227,6 +255,9 @@ class StreamResponseDefinition extends $pb.GeneratedMessage {
         subBuilder: Header.create)
     ..aOM<RawHTTPResponse>(6, _omitFieldNames ? '' : 'rawResponse',
         subBuilder: RawHTTPResponse.create)
+    ..aOM<RawWebSocketResponse>(
+        7, _omitFieldNames ? '' : 'rawWebsocketResponse',
+        subBuilder: RawWebSocketResponse.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -302,6 +333,22 @@ class StreamResponseDefinition extends $pb.GeneratedMessage {
   void clearRawResponse() => $_clearField(6);
   @$pb.TagNumber(6)
   RawHTTPResponse ensureRawResponse() => $_ensure(5);
+
+  /// This field is only used by the reference server. If you are implementing a
+  /// server under test, you can ignore this field or respond with an error if the
+  /// server receives a request where it is set.
+  ///
+  /// It is the WebSocket counterpart of raw_response.
+  @$pb.TagNumber(7)
+  RawWebSocketResponse get rawWebsocketResponse => $_getN(6);
+  @$pb.TagNumber(7)
+  set rawWebsocketResponse(RawWebSocketResponse value) => $_setField(7, value);
+  @$pb.TagNumber(7)
+  $core.bool hasRawWebsocketResponse() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearRawWebsocketResponse() => $_clearField(7);
+  @$pb.TagNumber(7)
+  RawWebSocketResponse ensureRawWebsocketResponse() => $_ensure(6);
 }
 
 class UnaryRequest extends $pb.GeneratedMessage {
@@ -2094,6 +2141,309 @@ class RawHTTPResponse extends $pb.GeneratedMessage {
   /// Trailers to be set on the response.
   @$pb.TagNumber(5)
   $pb.PbList<Header> get trailers => $_getList(4);
+}
+
+/// RawWebSocketRequest models the client side of a Connect-over-WebSocket
+/// connection. This can be used to craft handshakes and message sequences
+/// with odd properties (including certain kinds of malformed ones) to test
+/// edge cases in servers.
+///
+/// Unlike the messages of a normal RPC, none of these are generated
+/// automatically: a test that wants the stream to open with a Leading-Metadata
+/// message must include one in messages.
+class RawWebSocketRequest extends $pb.GeneratedMessage {
+  factory RawWebSocketRequest({
+    $core.String? path,
+    $core.Iterable<Header>? queryParams,
+    $core.Iterable<Header>? headers,
+    $core.Iterable<$core.String>? subprotocols,
+    $core.bool? offerContextTakeover,
+    $core.Iterable<WebSocketMessage>? messages,
+  }) {
+    final result = create();
+    if (path != null) result.path = path;
+    if (queryParams != null) result.queryParams.addAll(queryParams);
+    if (headers != null) result.headers.addAll(headers);
+    if (subprotocols != null) result.subprotocols.addAll(subprotocols);
+    if (offerContextTakeover != null)
+      result.offerContextTakeover = offerContextTakeover;
+    if (messages != null) result.messages.addAll(messages);
+    return result;
+  }
+
+  RawWebSocketRequest._();
+
+  factory RawWebSocketRequest.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RawWebSocketRequest.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RawWebSocketRequest',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'connectrpc.conformance.v1'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'path')
+    ..pPM<Header>(2, _omitFieldNames ? '' : 'queryParams',
+        subBuilder: Header.create)
+    ..pPM<Header>(3, _omitFieldNames ? '' : 'headers',
+        subBuilder: Header.create)
+    ..pPS(4, _omitFieldNames ? '' : 'subprotocols')
+    ..aOB(5, _omitFieldNames ? '' : 'offerContextTakeover')
+    ..pPM<WebSocketMessage>(6, _omitFieldNames ? '' : 'messages',
+        subBuilder: WebSocketMessage.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RawWebSocketRequest clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RawWebSocketRequest copyWith(void Function(RawWebSocketRequest) updates) =>
+      super.copyWith((message) => updates(message as RawWebSocketRequest))
+          as RawWebSocketRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RawWebSocketRequest create() => RawWebSocketRequest._();
+  @$core.override
+  RawWebSocketRequest createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RawWebSocketRequest getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RawWebSocketRequest>(create);
+  static RawWebSocketRequest? _defaultInstance;
+
+  /// The path of the handshake URI. If empty, the path of the procedure named
+  /// by the request's service and method is used.
+  @$pb.TagNumber(1)
+  $core.String get path => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set path($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPath() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPath() => $_clearField(1);
+
+  /// Query parameters to add to the handshake URI.
+  @$pb.TagNumber(2)
+  $pb.PbList<Header> get queryParams => $_getList(1);
+
+  /// Headers to add to the handshake request.
+  @$pb.TagNumber(3)
+  $pb.PbList<Header> get headers => $_getList(2);
+
+  /// The tokens offered in the Sec-WebSocket-Protocol header. If empty, the
+  /// single token that selects the request's codec is offered.
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.String> get subprotocols => $_getList(3);
+
+  /// If true, offer the permessage-deflate extension without the
+  /// no_context_takeover parameters. If false, compression is not offered.
+  @$pb.TagNumber(5)
+  $core.bool get offerContextTakeover => $_getBF(4);
+  @$pb.TagNumber(5)
+  set offerContextTakeover($core.bool value) => $_setBool(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasOfferContextTakeover() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearOfferContextTakeover() => $_clearField(5);
+
+  /// The messages to send once the connection is open, in order. The client
+  /// then reads the server's response until the connection ends.
+  @$pb.TagNumber(6)
+  $pb.PbList<WebSocketMessage> get messages => $_getList(5);
+}
+
+/// RawWebSocketResponse models the server side of a Connect-over-WebSocket
+/// connection, after the handshake has completed and the reference server has
+/// read the client's request stream. This can be used to craft message
+/// sequences with odd properties (including certain kinds of malformed ones)
+/// to test edge cases in clients.
+///
+/// None of the server's messages are generated automatically: a test that
+/// wants the response to open with a Leading-Metadata message must include one
+/// in messages.
+class RawWebSocketResponse extends $pb.GeneratedMessage {
+  factory RawWebSocketResponse({
+    $core.Iterable<WebSocketMessage>? messages,
+    $core.int? closeCode,
+    $core.bool? omitClose,
+    $core.Iterable<$core.int>? expectedClientCloseCodes,
+  }) {
+    final result = create();
+    if (messages != null) result.messages.addAll(messages);
+    if (closeCode != null) result.closeCode = closeCode;
+    if (omitClose != null) result.omitClose = omitClose;
+    if (expectedClientCloseCodes != null)
+      result.expectedClientCloseCodes.addAll(expectedClientCloseCodes);
+    return result;
+  }
+
+  RawWebSocketResponse._();
+
+  factory RawWebSocketResponse.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory RawWebSocketResponse.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'RawWebSocketResponse',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'connectrpc.conformance.v1'),
+      createEmptyInstance: create)
+    ..pPM<WebSocketMessage>(1, _omitFieldNames ? '' : 'messages',
+        subBuilder: WebSocketMessage.create)
+    ..aI(2, _omitFieldNames ? '' : 'closeCode', fieldType: $pb.PbFieldType.OU3)
+    ..aOB(3, _omitFieldNames ? '' : 'omitClose')
+    ..p<$core.int>(4, _omitFieldNames ? '' : 'expectedClientCloseCodes',
+        $pb.PbFieldType.KU3)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RawWebSocketResponse clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  RawWebSocketResponse copyWith(void Function(RawWebSocketResponse) updates) =>
+      super.copyWith((message) => updates(message as RawWebSocketResponse))
+          as RawWebSocketResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static RawWebSocketResponse create() => RawWebSocketResponse._();
+  @$core.override
+  RawWebSocketResponse createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static RawWebSocketResponse getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RawWebSocketResponse>(create);
+  static RawWebSocketResponse? _defaultInstance;
+
+  /// The messages to send, in order.
+  @$pb.TagNumber(1)
+  $pb.PbList<WebSocketMessage> get messages => $_getList(0);
+
+  /// The status code to send in the server's Close frame after the messages.
+  /// If zero, 1000 (normal closure) is sent. Ignored if omit_close or
+  /// expected_client_close_codes is set.
+  @$pb.TagNumber(2)
+  $core.int get closeCode => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set closeCode($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCloseCode() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCloseCode() => $_clearField(2);
+
+  /// If true, the server ends the connection without sending a Close frame.
+  @$pb.TagNumber(3)
+  $core.bool get omitClose => $_getBF(2);
+  @$pb.TagNumber(3)
+  set omitClose($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOmitClose() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOmitClose() => $_clearField(3);
+
+  /// If not empty, the server sends no Close frame of its own after the
+  /// messages. It waits instead for the client to close the connection, and
+  /// reports an error if the client's Close frame does not carry one of these
+  /// codes. A connection the client ends without a Close frame is treated as
+  /// code 1006.
+  @$pb.TagNumber(4)
+  $pb.PbList<$core.int> get expectedClientCloseCodes => $_getList(3);
+}
+
+/// WebSocketMessage is one complete WebSocket message, sent in a single frame.
+class WebSocketMessage extends $pb.GeneratedMessage {
+  factory WebSocketMessage({
+    WebSocketMessageType? type,
+    $core.String? marker,
+    MessageContents? contents,
+  }) {
+    final result = create();
+    if (type != null) result.type = type;
+    if (marker != null) result.marker = marker;
+    if (contents != null) result.contents = contents;
+    return result;
+  }
+
+  WebSocketMessage._();
+
+  factory WebSocketMessage.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory WebSocketMessage.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'WebSocketMessage',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'connectrpc.conformance.v1'),
+      createEmptyInstance: create)
+    ..aE<WebSocketMessageType>(1, _omitFieldNames ? '' : 'type',
+        enumValues: WebSocketMessageType.values)
+    ..aOS(2, _omitFieldNames ? '' : 'marker')
+    ..aOM<MessageContents>(3, _omitFieldNames ? '' : 'contents',
+        subBuilder: MessageContents.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WebSocketMessage clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  WebSocketMessage copyWith(void Function(WebSocketMessage) updates) =>
+      super.copyWith((message) => updates(message as WebSocketMessage))
+          as WebSocketMessage;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static WebSocketMessage create() => WebSocketMessage._();
+  @$core.override
+  WebSocketMessage createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static WebSocketMessage getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<WebSocketMessage>(create);
+  static WebSocketMessage? _defaultInstance;
+
+  /// The frame type of the message.
+  @$pb.TagNumber(1)
+  WebSocketMessageType get type => $_getN(0);
+  @$pb.TagNumber(1)
+  set type(WebSocketMessageType value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasType() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearType() => $_clearField(1);
+
+  /// Written verbatim before contents. It is typically a single Connect-over-
+  /// WebSocket marker: "B", "M", "S", or "C". If empty, only contents is sent.
+  @$pb.TagNumber(2)
+  $core.String get marker => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set marker($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMarker() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMarker() => $_clearField(2);
+
+  /// The payload that follows the marker. If absent, the message is the marker
+  /// alone.
+  @$pb.TagNumber(3)
+  MessageContents get contents => $_getN(2);
+  @$pb.TagNumber(3)
+  set contents(MessageContents value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasContents() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearContents() => $_clearField(3);
+  @$pb.TagNumber(3)
+  MessageContents ensureContents() => $_ensure(2);
 }
 
 /// The service implemented by conformance test servers. This is implemented by
