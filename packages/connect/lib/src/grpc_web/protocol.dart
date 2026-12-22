@@ -136,7 +136,7 @@ final class Protocol implements base.Protocol {
           .splitEnvelope()
           .decompress(compression)
           .parse(codec, req.spec.outputFactory, trailerFlag, parseTrailer)
-          .skipTrailer(foundStatus, (recvTrailers) {
+          .skipTrailer(foundStatus, res.header, (recvTrailers) {
             trailer.addAll(
               recvTrailers..validateTrailer(req.headers, statusParser),
             );
@@ -152,10 +152,11 @@ extension<O extends Object> on Stream<ParsedEnvelopedMessage<O, Headers>> {
   /// It also ensures no messages are received once trailer is recevied.
   Stream<O> skipTrailer(
     bool trailersOnly,
+    Headers header,
     void Function(Headers) onTrailers,
   ) async* {
     // A grpc-status: 0 response header was present. This is a "trailers-only"
-    // response (a response without a body and no trailers).
+    // response (a response without a body, with the trailers sent as headers).
     //
     // The spec seems to disallow a trailers-only response for status 0 - we are
     // lenient and only verify that the body is empty.
@@ -180,7 +181,9 @@ extension<O extends Object> on Stream<ParsedEnvelopedMessage<O, Headers>> {
           yield env.value;
       }
     }
-    if (!trailerReceived) {
+    if (trailersOnly) {
+      onTrailers(Headers.from(header)..remove(headerContentType));
+    } else if (!trailerReceived) {
       throw ConnectException(Code.internal, "protocol error: missing trailer");
     }
   }
