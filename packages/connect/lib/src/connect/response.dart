@@ -58,7 +58,9 @@ extension ResponseValidation on HttpResponse {
         streamType == StreamType.unary
             ? "application/${codec.name}"
             : "application/connect+${codec.name}";
-    if (!contentType.startsWith(validPrefix)) {
+    final charset = codec.name == "json" ? _findCharset(contentType) : null;
+    if (!contentType.startsWith(validPrefix) ||
+        charset != null && charset != "utf-8") {
       /// The error code makes a distinction between a
       /// possible content type like application/json where a application/proto
       /// was expected vs receving something like image/png
@@ -70,4 +72,21 @@ extension ResponseValidation on HttpResponse {
     }
     return (unaryError: null, compression: compression);
   }
+}
+
+String? _findCharset(String contentType) {
+  final parts = contentType.split(";");
+  for (final part in parts) {
+    final trimmedPart = part.trim();
+    final equalIndex = trimmedPart.indexOf("=");
+    if (equalIndex != -1 &&
+        trimmedPart.substring(0, equalIndex).toLowerCase() == "charset") {
+      var value = trimmedPart.substring(equalIndex + 1);
+      if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
+        value = value.substring(1, value.length - 1);
+      }
+      return value.toLowerCase();
+    }
+  }
+  return null;
 }
