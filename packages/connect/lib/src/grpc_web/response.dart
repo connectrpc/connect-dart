@@ -44,7 +44,7 @@ extension ResponseValidation on HttpResponse {
     }
     throw ConnectException(
       codeFromHttpStatus(status),
-      Uri.decodeComponent(header[headerGrpcMessage] ?? 'HTTP $status'),
+      percentDecodeGrpcMessage(header[headerGrpcMessage] ?? 'HTTP $status'),
       metadata: header,
     );
   }
