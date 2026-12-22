@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import '../code.dart';
 import '../compression.dart';
@@ -39,10 +40,13 @@ extension EnvelopeStreamCompression on Stream<EnvelopedMessage> {
             "received compressed envelope, but do not know how to decompress",
           );
         }
-        yield EnvelopedMessage(
-          env.flags ^ compressedFlag,
-          compression.decode(env.data),
-        );
+        final Uint8List decoded;
+        try {
+          decoded = compression.decode(env.data);
+        } on FormatException catch (e) {
+          throw ConnectException.from(e, Code.internal);
+        }
+        yield EnvelopedMessage(env.flags ^ compressedFlag, decoded);
       } else {
         yield env;
       }
