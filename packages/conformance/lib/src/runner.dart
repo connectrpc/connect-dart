@@ -107,7 +107,7 @@ final class ConformanceRunner {
     // Check to see if the binary is already at path and matches the version.
     if (File(binPath).existsSync()) {
       final version = Process.runSync(binPath, ["--version"]).stdout as String;
-      if (version.endsWith(this.version)) {
+      if (version.trim().endsWith(this.version)) {
         return binPath;
       }
     }
