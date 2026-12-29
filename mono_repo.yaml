@@ -7,7 +7,6 @@ github:
     pull_request:
       branches: [main]
     workflow_dispatch: {}
-  dependabot: {}
 
 self_validate: lint
 
