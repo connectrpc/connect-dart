@@ -12,7 +12,11 @@
 1. Choose a new version (e.g. 1.2.3), making sure to follow semver. Note that all
    packages in this repository use the same version number.
 2. Make sure you are on the latest main, and create a new git branch.
-3. Set the new version in [pubspec.yaml](/packages/connect/pubspec.yaml)
+3. Set the new version in these places:
+   - `packages/conformance/pubspec.yaml`
+   - `packages/connect/pubspec.yaml`
+   - `packages/connect/lib/src/version.dart`
+   - `packages/tools/pubspec.yaml`
 4. Commit, push, and open a pull request with the title "Release 1.2.3".
 5. Edit the PR description with release notes. See the section below for details.
 6. Make sure CI passed on your PR and ask a maintainer for review.

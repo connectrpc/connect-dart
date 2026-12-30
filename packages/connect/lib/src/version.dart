@@ -13,4 +13,4 @@
 // limitations under the License.
 
 /// Version of the connect package.
-const version = '0.3.0';
+const version = '2.0.1';
